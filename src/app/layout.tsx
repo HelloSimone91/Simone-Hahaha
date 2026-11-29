@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Mono, Geist, Geist_Mono, Newsreader, Public_Sans } from "next/font/google";
 import "./globals.css";
+import IdeaPalettePicker from "@/components/IdeaPalettePicker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
   description: "A portfolio of values, behavior, and being a person — making things out loud.",
 };
 
+const PALETTE_IDS = ["original", "twilight", "coastal", "garden", "kaleidoscope", "prism"];
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -31,8 +34,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${publicSans.variable} ${dmMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-stone-50 text-stone-900 selection:bg-stone-200">
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){try{var p=localStorage.getItem("idea-corner-palette");if(p&&${JSON.stringify(PALETTE_IDS)}.indexOf(p)>=0){document.documentElement.setAttribute("data-palette",p);}}catch(e){}})();`,
+        }}
+      />
+      <body className="min-h-full flex flex-col font-sans bg-[var(--background)] text-[var(--foreground)] selection:bg-stone-200">
         {children}
+        <IdeaPalettePicker />
       </body>
     </html>
   );

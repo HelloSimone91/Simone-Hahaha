@@ -37,7 +37,7 @@
 }
 
 .ideas-page { overflow: hidden; position: relative; }
-.palette-picker{position:absolute;z-index:20;top:22px;right:max(24px,5vw);display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fffaf1;border:3px solid #1c1917;box-shadow:5px 5px 0 #1c1917}.palette-picker label{font:800 .68rem/1 var(--font-geist-mono);letter-spacing:.08em;text-transform:uppercase}.palette-control{display:flex;align-items:center;gap:10px}.palette-swatches{display:flex;overflow:hidden;border:1px solid #1c1917;border-radius:999px}.palette-swatches i{width:14px;height:24px}.palette-picker select{min-height:36px;padding:6px 34px 6px 10px;border:2px solid #1c1917;border-radius:0;background:#fff;color:#1c1917;font:750 .78rem/1.2 var(--font-geist-mono);cursor:pointer}.palette-picker select:focus-visible{outline:3px solid #6e3fe3;outline-offset:3px}
+.palette-picker{position:fixed;z-index:40;right:20px;bottom:20px;display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fffaf1;border:3px solid #1c1917;box-shadow:5px 5px 0 #1c1917}.palette-picker label{font:800 .68rem/1 var(--font-geist-mono);letter-spacing:.08em;text-transform:uppercase}.palette-control{display:flex;align-items:center;gap:10px}.palette-swatches{display:flex;overflow:hidden;border:1px solid #1c1917;border-radius:999px}.palette-swatches i{width:14px;height:24px}.palette-picker select{min-height:36px;padding:6px 34px 6px 10px;border:2px solid #1c1917;border-radius:0;background:#fff;color:#1c1917;font:750 .78rem/1.2 var(--font-geist-mono);cursor:pointer}.palette-picker select:focus-visible{outline:3px solid #6e3fe3;outline-offset:3px}
 .ideas-hero { min-height: 520px; padding: 70px max(24px, 5vw) 50px; display: grid; grid-template-columns: 1.5fr .5fr; align-items: end; gap: 40px; border-bottom: 4px solid #1c1917; background: linear-gradient(110deg, #f4b8d2 0 64%, #f7f3e8 64%); }
 .ideas-kicker, .section-note p, .worlds-heading p, .notes-party header>p { font: 800 13px/1 var(--font-geist-mono); text-transform: uppercase; letter-spacing: .08em; }
 .ideas-hero h1 { font-size: clamp(6rem, 15vw, 13rem); line-height: .7; letter-spacing: -.09em; font-weight: 950; text-transform: lowercase; }
@@ -101,40 +101,40 @@
 @media(max-width:520px){.ideas-status{grid-template-columns:1fr}.ideas-status span{border-right:0;border-bottom:3px solid #1c1917}.portfolio-archive{padding:54px 18px 70px}.portfolio-archive-heading h2{font-size:16vw}.portfolio-collection summary{grid-template-columns:42px 1fr 24px;padding:20px 4px 22px 0}.collection-number{padding-left:6px;font-size:1.6rem}.collection-title{font-size:clamp(2rem,10vw,3rem)}.collection-meta{display:none}.collection-reveal{padding:30px 8px 46px 12px;border-left-width:7px}.collection-copy span{display:none}.collection-grid{display:block}.portfolio-work,.portfolio-work:nth-child(n){margin:0 0 38px}.portfolio-images-2{grid-template-columns:1fr}.portfolio-images-2 img:nth-child(2){margin-top:12px}.portfolio-work figcaption{flex-direction:column;gap:4px}.portfolio-work figcaption span{text-align:left}.archive-wall{padding-top:55px}.archive-heading h2{font-size:15vw}.archive-pair-images{grid-template-columns:1fr}.archive-piece-jug{max-width:100%}.archive-piece figcaption,.archive-pair-caption{flex-direction:column;gap:5px}.archive-piece figcaption span,.archive-pair-caption span{text-align:left}.signal-verbs,.note-grid{grid-template-columns:1fr}.project-feature{min-height:auto}.alive-banner h2{font-size:3.2rem}.parody-party{padding-left:20px;padding-right:20px}.parody-heading h2{font-size:18vw}.parody-list a{grid-template-columns:34px 1fr 20px;gap:10px;padding:16px 0}.parody-copy strong{font-size:1.05rem}.parody-copy small{font-size:.72rem}}
 
 /* User-selectable Idea Corner palettes */
-.ideas-page[data-palette="twilight"]{--p1:#355070;--p2:#52306d;--p3:#6d597a;--p4:#944c76;--p5:#b56576;--p6:#c6745e;--p7:#e56b6f;--p8:#ec976d;--p9:#eaac8b;--p10:#f0c88b}
-.ideas-page[data-palette="coastal"]{--p1:#277da1;--p2:#365f74;--p3:#577590;--p4:#43aa8b;--p5:#90be6d;--p6:#f8961e;--p7:#f94144;--p8:#f9844a;--p9:#f9c74f;--p10:#f6e7bd}
-.ideas-page[data-palette="garden"]{--p1:#386641;--p2:#31572c;--p3:#6a994e;--p4:#8a5a44;--p5:#bc4749;--p6:#a98467;--p7:#d08c60;--p8:#dda15e;--p9:#f2e8cf;--p10:#fefae0}
-.ideas-page[data-palette="kaleidoscope"]{--p1:#5f7488;--p2:#6684b3;--p3:#7b90df;--p4:#6565b3;--p5:#aca2e8;--p6:#a9b2ef;--p7:#96c8f0;--p8:#9bdae6;--p9:#bce9e5;--p10:#dff7ec}
-.ideas-page[data-palette="prism"]{--p1:#5e2a52;--p2:#8c4477;--p3:#be609d;--p4:#b6485e;--p5:#ef8e59;--p6:#f5a076;--p7:#f0adb9;--p8:#e2c2dc;--p9:#e5d5ed;--p10:#ece8f8}
-.ideas-page[data-palette]:not([data-palette="original"]) .ideas-hero{background:linear-gradient(110deg,var(--p5) 0 64%,var(--p10) 64%)}
-.ideas-page[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(1){background:var(--p9)}
-.ideas-page[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(2){background:var(--p7)}
-.ideas-page[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(3){background:var(--p1);color:#fff}
-.ideas-page[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(4){background:var(--p10)}
-.ideas-page[data-palette]:not([data-palette="original"]) .portfolio-archive{--portfolio-paper:var(--p10)}
-.ideas-page[data-palette]:not([data-palette="original"]) .portfolio-eyebrow,.ideas-page[data-palette]:not([data-palette="original"]) .portfolio-archive-heading h2 em,.ideas-page[data-palette]:not([data-palette="original"]) .portfolio-scribble{color:var(--p4)}
-.ideas-page[data-palette]:not([data-palette="original"]) .portfolio-collection-rose{--collection-accent:var(--p5)}
-.ideas-page[data-palette]:not([data-palette="original"]) .portfolio-collection-blue{--collection-accent:var(--p1)}
-.ideas-page[data-palette]:not([data-palette="original"]) .portfolio-collection-olive{--collection-accent:var(--p6)}
-.ideas-page[data-palette]:not([data-palette="original"]) .disco-feature{background:var(--p7)}
-.ideas-page[data-palette]:not([data-palette="original"]) .lol-feature{background:var(--p1);color:#fff}
-.ideas-page[data-palette]:not([data-palette="original"]) .disco-feature .tape-label{background:var(--p9)}
-.ideas-page[data-palette]:not([data-palette="original"]) .lol-feature .tape-label{background:var(--p8);color:#1c1917}
-.ideas-page[data-palette]:not([data-palette="original"]) .worlds{background:var(--p9)}
-.ideas-page[data-palette]:not([data-palette="original"]) .world-list article{background:var(--p10)}
-.ideas-page[data-palette]:not([data-palette="original"]) .signal-section,.ideas-page[data-palette]:not([data-palette="original"]) .alive-banner{background:var(--p2)}
-.ideas-page[data-palette]:not([data-palette="original"]) .signal-section>p{color:var(--p9)}
-.ideas-page[data-palette]:not([data-palette="original"]) .note-1{background:var(--p5)}
-.ideas-page[data-palette]:not([data-palette="original"]) .note-2{background:var(--p10)}
-.ideas-page[data-palette]:not([data-palette="original"]) .note-3{background:var(--p1);color:#fff}
-.ideas-page[data-palette]:not([data-palette="original"]) .note-4{background:var(--p9)}
-.ideas-page[data-palette]:not([data-palette="original"]) .parody-party{background:var(--p2)}
-.ideas-page[data-palette]:not([data-palette="original"]) .parody-heading h2 em,.ideas-page[data-palette]:not([data-palette="original"]) .parody-number{color:var(--p8)}
-.ideas-page[data-palette]:not([data-palette="original"]) .parody-list a:hover,.ideas-page[data-palette]:not([data-palette="original"]) .parody-list a:focus-visible{background:var(--p8)}
-.ideas-page[data-palette]:not([data-palette="original"]) .ideas-exit{background:var(--p9)}
-.ideas-page[data-palette]:not([data-palette="original"]) .ideas-exit a{background:var(--p7)}
-@media(max-width:800px){.ideas-page[data-palette]:not([data-palette="original"]) .ideas-hero{background:var(--p5)}}
-@media(max-width:620px){.palette-picker{position:relative;top:auto;right:auto;justify-content:space-between;gap:8px;padding:10px 14px;box-shadow:none;border-width:0 0 4px}.palette-picker label{font-size:.62rem}.palette-swatches i{width:10px}.palette-picker select{max-width:170px;font-size:.7rem}}
+html[data-palette="twilight"]{--p1:#12081f;--p2:#241040;--p3:#3d1f5e;--p4:#6b2d7a;--p5:#944c76;--p6:#c65d7b;--p7:#e56b6f;--p8:#f0a35e;--p9:#f7c873;--p10:#fbeed3;--background:#fbeed3;--brand-green:#c65d7b;--brand-pink:#e56b6f;--brand-blue:#f0a35e;--brand-yellow:#f7c873;--brand-plum:#12081f}
+html[data-palette="coastal"]{--p1:#0b3d5c;--p2:#146c94;--p3:#277da1;--p4:#19a7ce;--p5:#43aa8b;--p6:#90be6d;--p7:#f9c74f;--p8:#f9844a;--p9:#f94144;--p10:#fff8e1;--background:#fff8e1;--brand-green:#43aa8b;--brand-pink:#f9c74f;--brand-blue:#90be6d;--brand-yellow:#f9844a;--brand-plum:#0b3d5c}
+html[data-palette="garden"]{--p1:#2f3e2a;--p2:#4a6741;--p3:#6a994e;--p4:#8a5a44;--p5:#a98467;--p6:#bc4749;--p7:#d08c60;--p8:#dda15e;--p9:#e9d8a6;--p10:#faf6ec;--background:#faf6ec;--brand-green:#6a994e;--brand-pink:#d08c60;--brand-blue:#dda15e;--brand-yellow:#e9d8a6;--brand-plum:#2f3e2a}
+html[data-palette="kaleidoscope"]{--p1:#101d42;--p2:#1e3a8a;--p3:#3b5bdb;--p4:#6565b3;--p5:#7b90df;--p6:#96c8f0;--p7:#9bdae6;--p8:#bce9e5;--p9:#d0ebff;--p10:#f0f7ff;--background:#f0f7ff;--brand-green:#96c8f0;--brand-pink:#9bdae6;--brand-blue:#bce9e5;--brand-yellow:#d0ebff;--brand-plum:#101d42}
+html[data-palette="prism"]{--p1:#2a0a2e;--p2:#5e2a52;--p3:#8c4477;--p4:#b6485e;--p5:#d6336c;--p6:#ef8e59;--p7:#f0adb9;--p8:#e2c2dc;--p9:#e5d5ed;--p10:#fdf7fa;--background:#fdf7fa;--brand-green:#ef8e59;--brand-pink:#f0adb9;--brand-blue:#e2c2dc;--brand-yellow:#e5d5ed;--brand-plum:#2a0a2e}
+html[data-palette]:not([data-palette="original"]) .ideas-hero{background:linear-gradient(110deg,var(--p5) 0 64%,var(--p10) 64%)}
+html[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(1){background:var(--p9)}
+html[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(2){background:var(--p7)}
+html[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(3){background:var(--p1);color:#fff}
+html[data-palette]:not([data-palette="original"]) .ideas-status span:nth-child(4){background:var(--p10)}
+html[data-palette]:not([data-palette="original"]) .portfolio-archive{--portfolio-paper:var(--p10)}
+html[data-palette]:not([data-palette="original"]) .portfolio-eyebrow,html[data-palette]:not([data-palette="original"]) .portfolio-archive-heading h2 em,html[data-palette]:not([data-palette="original"]) .portfolio-scribble{color:var(--p4)}
+html[data-palette]:not([data-palette="original"]) .portfolio-collection-rose{--collection-accent:var(--p5)}
+html[data-palette]:not([data-palette="original"]) .portfolio-collection-blue{--collection-accent:var(--p1)}
+html[data-palette]:not([data-palette="original"]) .portfolio-collection-olive{--collection-accent:var(--p6)}
+html[data-palette]:not([data-palette="original"]) .disco-feature{background:var(--p7)}
+html[data-palette]:not([data-palette="original"]) .lol-feature{background:var(--p1);color:#fff}
+html[data-palette]:not([data-palette="original"]) .disco-feature .tape-label{background:var(--p9)}
+html[data-palette]:not([data-palette="original"]) .lol-feature .tape-label{background:var(--p8);color:#1c1917}
+html[data-palette]:not([data-palette="original"]) .worlds{background:var(--p9)}
+html[data-palette]:not([data-palette="original"]) .world-list article{background:var(--p10)}
+html[data-palette]:not([data-palette="original"]) .signal-section,html[data-palette]:not([data-palette="original"]) .alive-banner{background:var(--p2)}
+html[data-palette]:not([data-palette="original"]) .signal-section>p{color:var(--p9)}
+html[data-palette]:not([data-palette="original"]) .note-1{background:var(--p5)}
+html[data-palette]:not([data-palette="original"]) .note-2{background:var(--p10)}
+html[data-palette]:not([data-palette="original"]) .note-3{background:var(--p1);color:#fff}
+html[data-palette]:not([data-palette="original"]) .note-4{background:var(--p9)}
+html[data-palette]:not([data-palette="original"]) .parody-party{background:var(--p2)}
+html[data-palette]:not([data-palette="original"]) .parody-heading h2 em,html[data-palette]:not([data-palette="original"]) .parody-number{color:var(--p8)}
+html[data-palette]:not([data-palette="original"]) .parody-list a:hover,html[data-palette]:not([data-palette="original"]) .parody-list a:focus-visible{background:var(--p8)}
+html[data-palette]:not([data-palette="original"]) .ideas-exit{background:var(--p9)}
+html[data-palette]:not([data-palette="original"]) .ideas-exit a{background:var(--p7)}
+@media(max-width:800px){html[data-palette]:not([data-palette="original"]) .ideas-hero{background:var(--p5)}}
+@media(max-width:620px){.palette-picker{right:12px;bottom:12px;gap:8px;padding:8px 10px;box-shadow:3px 3px 0 #1c1917}.palette-picker label{font-size:.62rem}.palette-swatches i{width:10px}.palette-picker select{max-width:140px;font-size:.7rem}}
 
 @media(max-width:520px){.ideas-page,.portfolio-archive,.portfolio-collection,.collection-reveal{min-width:0;overflow-x:hidden}.collection-grid{width:100%;max-width:100%;height:auto;border:0;background:transparent;overflow:hidden}.portfolio-work,.portfolio-work:nth-child(n){display:block;width:100%;max-width:100%;overflow:hidden;margin:0;border:1px solid var(--portfolio-ink);border-bottom:0}.portfolio-work:last-child{border-bottom:1px solid var(--portfolio-ink)}.portfolio-work>summary{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;grid-template-rows:auto;gap:12px;min-width:0;width:100%;height:auto;padding:16px;writing-mode:horizontal-tb;transform:none}.portfolio-work>summary>strong{min-width:0;font-size:1.12rem}.portfolio-work-body{max-width:100%;padding:14px 14px 22px;overflow:hidden}.portfolio-work .portfolio-images{height:auto;max-width:100%}.portfolio-work .portfolio-images img{max-width:100%;height:auto}.portfolio-work .portfolio-images-2{grid-template-columns:1fr}.portfolio-work .portfolio-images-2 img:nth-child(2){height:auto;margin-top:10px}.portfolio-work-caption{flex-direction:column;gap:4px}.portfolio-work-caption span{text-align:left}}
 
@@ -208,14 +208,14 @@ body {
    consumed them, so switching palettes changed nothing visible. These rules
    wire the art page background, the active filter chips, and the header
    accent to the chosen palette. */
-.ideas-page[data-palette]:not([data-palette="original"]) {
+html[data-palette]:not([data-palette="original"]) {
   background: color-mix(in srgb, var(--p10) 45%, white);
 }
-.ideas-page[data-palette]:not([data-palette="original"]) .gallery-wall button[aria-pressed="true"] {
+html[data-palette]:not([data-palette="original"]) .gallery-wall button[aria-pressed="true"] {
   background-color: var(--p4);
   border-color: var(--p4);
 }
-.ideas-page[data-palette]:not([data-palette="original"]) .gallery-wall .text-brand-plum {
+html[data-palette]:not([data-palette="original"]) .gallery-wall .text-brand-plum {
   color: var(--p4);
 }
 
@@ -245,3 +245,42 @@ body {
   .card-bloom { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .group:hover .card-bloom { transform: scale(1.3) rotate(14deg); }
 }
+
+/* Site-wide palettes: per-palette corner radius for cards and panels. */
+html[data-palette="twilight"]{--shape-radius:2px}
+html[data-palette="coastal"]{--shape-radius:24px}
+html[data-palette="garden"]{--shape-radius:26px 34px 22px 30px / 30px 22px 34px 26px}
+html[data-palette="kaleidoscope"]{--shape-radius:10px}
+html[data-palette="prism"]{--shape-radius:4px 20px 4px 20px}
+html[data-palette]:not([data-palette="original"]) .art-piece,
+html[data-palette]:not([data-palette="original"]) .archive-piece,
+html[data-palette]:not([data-palette="original"]) .archive-pair,
+html[data-palette]:not([data-palette="original"]) .note,
+html[data-palette]:not([data-palette="original"]) .section-note,
+html[data-palette]:not([data-palette="original"]) .corner-sheet,
+html[data-palette]:not([data-palette="original"]) .project-feature,
+html[data-palette]:not([data-palette="original"]) .palette-picker{border-radius:var(--shape-radius)}
+html[data-palette="coastal"] .tape-label,
+html[data-palette="coastal"] .corner-tags span,
+html[data-palette="coastal"] .idea-filters button,
+html[data-palette="prism"] .tape-label,
+html[data-palette="prism"] .corner-tags span,
+html[data-palette="prism"] .idea-filters button{border-radius:999px}
+@media (prefers-reduced-motion: no-preference){
+  html[data-palette="kaleidoscope"] .note:nth-child(even){transform:rotate(3deg)}
+  html[data-palette="kaleidoscope"] .note:nth-child(3n){transform:rotate(-3deg)}
+  html[data-palette="kaleidoscope"] .section-note{transform:rotate(-4deg)}
+  html[data-palette="kaleidoscope"] .art-piece-rose{transform:rotate(3deg)}
+  html[data-palette="kaleidoscope"] .art-piece-pattern{transform:rotate(-3deg)}
+  html[data-palette="kaleidoscope"] .portfolio-scribble{transform:rotate(-9deg)}
+  html[data-palette="kaleidoscope"] .corner-sheet{transform:rotate(-.6deg)}
+  html[data-palette="kaleidoscope"] .hero-doodle{transform:rotate(7deg)}
+}
+
+/* Site-wide palettes: Idea Corner tokens follow the chosen palette. */
+html[data-palette="twilight"] .idea-corner-shell{--corner-bg:#fbeed3;--corner-paper:#fbeed3;--corner-ink:#12081f;--corner-muted:#944c76;--corner-line:#6b2d7a;--corner-chip:#f7c873;--corner-hot:#e56b6f;--corner-problem:#f0a35e;--corner-concept:#e56b6f;--corner-which:#c65d7b;--corner-need:#f7c873}
+html[data-palette="coastal"] .idea-corner-shell{--corner-bg:#fff8e1;--corner-paper:#fff8e1;--corner-ink:#0b3d5c;--corner-muted:#43aa8b;--corner-line:#19a7ce;--corner-chip:#f9c74f;--corner-hot:#f9844a;--corner-problem:#90be6d;--corner-concept:#f9c74f;--corner-which:#f9844a;--corner-need:#43aa8b}
+html[data-palette="garden"] .idea-corner-shell{--corner-bg:#faf6ec;--corner-paper:#faf6ec;--corner-ink:#2f3e2a;--corner-muted:#a98467;--corner-line:#8a5a44;--corner-chip:#e9d8a6;--corner-hot:#bc4749;--corner-problem:#dda15e;--corner-concept:#d08c60;--corner-which:#bc4749;--corner-need:#6a994e}
+html[data-palette="kaleidoscope"] .idea-corner-shell{--corner-bg:#f0f7ff;--corner-paper:#f0f7ff;--corner-ink:#101d42;--corner-muted:#7b90df;--corner-line:#6565b3;--corner-chip:#d0ebff;--corner-hot:#3b5bdb;--corner-problem:#bce9e5;--corner-concept:#9bdae6;--corner-which:#96c8f0;--corner-need:#7b90df}
+html[data-palette="prism"] .idea-corner-shell{--corner-bg:#fdf7fa;--corner-paper:#fdf7fa;--corner-ink:#2a0a2e;--corner-muted:#d6336c;--corner-line:#b6485e;--corner-chip:#e5d5ed;--corner-hot:#ef8e59;--corner-problem:#e2c2dc;--corner-concept:#f0adb9;--corner-which:#ef8e59;--corner-need:#d6336c}
+html[data-palette]:not([data-palette="original"]) .corner-block{color:#211f1c}

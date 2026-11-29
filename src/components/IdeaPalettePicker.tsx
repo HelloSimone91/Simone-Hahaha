@@ -1,24 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const palettes = [
-  { id: "original", name: "Original confetti", colors: ["#f4b8d2", "#f7e989", "#c8def7", "#d8efd0"] },
-  { id: "twilight", name: "Twilight peach", colors: ["#355070", "#944c76", "#e56b6f", "#f0c88b"] },
-  { id: "coastal", name: "Coastal studio", colors: ["#277da1", "#90be6d", "#f9c74f", "#f9844a"] },
-  { id: "garden", name: "Garden party", colors: ["#386641", "#a7c957", "#f2e8cf", "#bc4749"] },
-  { id: "kaleidoscope", name: "Kaleidoscope", colors: ["#5f7488", "#6565b3", "#96c8f0", "#dff7ec"] },
-  { id: "prism", name: "Prism shuffle", colors: ["#5e2a52", "#b6485e", "#f0adb9", "#ece8f8"] },
+  { id: "original", name: "Original confetti", colors: ["#c2255c", "#f4b8d2", "#f7e989", "#c8def7"] },
+  { id: "twilight", name: "Twilight peach", colors: ["#241040", "#944c76", "#e56b6f", "#f7c873"] },
+  { id: "coastal", name: "Coastal studio", colors: ["#0b3d5c", "#277da1", "#f9c74f", "#f9844a"] },
+  { id: "garden", name: "Garden party", colors: ["#2f3e2a", "#6a994e", "#dda15e", "#bc4749"] },
+  { id: "kaleidoscope", name: "Kaleidoscope", colors: ["#101d42", "#6565b3", "#96c8f0", "#bce9e5"] },
+  { id: "prism", name: "Prism shuffle", colors: ["#2a0a2e", "#8c4477", "#f0adb9", "#e5d5ed"] },
 ] as const;
 
 type PaletteId = (typeof palettes)[number]["id"];
 
 export default function IdeaPalettePicker() {
-  const pickerRef = useRef<HTMLDivElement>(null);
   const [palette, setPalette] = useState<PaletteId>("original");
 
   function applyPalette(nextPalette: PaletteId) {
-    pickerRef.current?.closest(".ideas-page")?.setAttribute("data-palette", nextPalette);
+    document.documentElement.setAttribute("data-palette", nextPalette);
   }
 
   useEffect(() => {
@@ -31,7 +30,7 @@ export default function IdeaPalettePicker() {
   }, []);
 
   return (
-    <div className="palette-picker" ref={pickerRef}>
+    <div className="palette-picker">
       <label htmlFor="idea-palette">palette switcher</label>
       <div className="palette-control">
         <span className="palette-swatches" aria-hidden="true">
