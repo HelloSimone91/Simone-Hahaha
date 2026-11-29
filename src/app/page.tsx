@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ThoughtLogArchive from "@/components/ThoughtLogArchive";
@@ -280,6 +281,14 @@ export default function Home() {
                 HUMAN<br/>FIRST.<br/>
                 <span className="text-[#C18AE8] italic font-serif tracking-normal lowercase">Always.</span>
               </h2>
+              <Image
+                src="/ideas/the-builder-tarot.png"
+                alt="The Builder tarot card: Simone with her three dogs"
+                width={1024}
+                height={1536}
+                loading="lazy"
+                className="h-auto max-h-[36vh] w-auto max-w-[300px] self-start border-[3px] border-stone-900 shadow-[8px_8px_0_0_#1a1a1a]"
+              />
             </div>
 
             {/* Right Side */}
